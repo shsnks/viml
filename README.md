@@ -6,24 +6,25 @@ A static site built by GitHub Pages. There is nothing to install: edit a file on
 
 | To change | Edit |
 | --- | --- |
-| Lab name, logo, intro, address, phone, openings | `_data/lab.yml` |
-| Research areas | `_data/research.yml` |
-| People, alumni, interns | `_data/people.yml` |
-| Papers and preprints | `_data/publications.yml` |
-| Patents, projects, datasets | `_data/patents.yml`, `_data/projects.yml`, `_data/datasets.yml` |
-| News | `_data/news.yml` |
+| Lab name, logo, intro, address, phone, openings | `docs/_data/lab.yml` |
+| Research areas | `docs/_data/research.yml` |
+| People, alumni, interns | `docs/_data/people.yml` |
+| Papers and preprints | `docs/_data/publications.yml` |
+| Patents, projects, datasets | `docs/_data/patents.yml`, `docs/_data/projects.yml`, `docs/_data/datasets.yml` |
+| News | `docs/_data/news.yml` |
 
-Photos: put the file in `assets/img/people/` and add `photo: assets/img/people/name.jpg` to that person.
+Photos: put the file in `docs/assets/img/people/` and add `photo: assets/img/people/name.jpg` to that person.
 
-Yellow "confirm" tags mark text that needs a check. Delete a `draft: true` entry (or `intro_draft`, `phone_draft`, `openings_draft` in `lab.yml`) to remove one tag, or set `show_drafts: false` in `_config.yml` to hide them all.
+Yellow "confirm" tags mark text that needs a check. Delete a `draft: true` entry (or `intro_draft`, `phone_draft`, `openings_draft` in `lab.yml`) to remove one tag, or set `show_drafts: false` in `docs/_config.yml` to hide them all.
 
-Animations live in `assets/motion.js` and the last part of `assets/style.css`. `assets/lenis.min.js` is the [Lenis](https://github.com/darkroomengineering/lenis) library (MIT License) that smooths mouse wheel scrolling. They switch off for visitors whose device asks for reduced motion.
+Animations live in `docs/assets/motion.js` and the last part of `docs/assets/style.css`. `docs/assets/lenis.min.js` is the [Lenis](https://github.com/darkroomengineering/lenis) library (MIT License) that smooths mouse wheel scrolling. They switch off for visitors whose device asks for reduced motion.
 
 ## Publish
 
-Push these files to a GitHub repository, then open Settings > Pages, choose "Deploy from a branch", and pick the branch that holds these files and `/ (root)`.
+GitHub Pages publishes the `docs` folder of the `main` branch (Settings > Pages). Every change to `main` goes live in a few minutes.
 
 ## Preview on your computer (optional)
 
+    cd docs
     bundle install
     bundle exec jekyll serve
