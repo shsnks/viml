@@ -6,6 +6,7 @@ intro: We study how machines can see and learn, and build methods that hold up o
 intro_draft: true
 logo: assets/img/viml-logo.svg   # file to share; the animated copy on the home page is _includes/logo.svg
 mark: assets/img/viml-mark.svg   # letters only, page header
+mark_dark: assets/img/viml-mark-dark.svg   # the same letters in white, for dark mode
 email_user: dineshsingh
 email_domain: iitmandi.ac.in
 phone: 01905-267222

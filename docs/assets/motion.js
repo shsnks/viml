@@ -185,7 +185,11 @@
   (function () {
     // link length, pointer reach, how far nodes drift past the edge, how much they follow scrolling
     var LINK = 185, REACH = 220, EDGE = 120, DEPTH = 0.25;
-    var NAVY = '2,35,86', SKY = '57,154,234', LINE = 0.17, NODE = 0.15; // colours, and how visible lines and nodes are
+    var NAVY, SKY = '57,154,234', LINE = 0.17, NODE = 0.15; // colours, and how visible lines and nodes are
+    // the network colour comes from --net in style.css, which changes with dark mode
+    function tint() { NAVY = getComputedStyle(root).getPropertyValue('--net').trim(); }
+    tint();
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', tint);
     var canvas = document.createElement('canvas'), pen = canvas.getContext('2d'),
         w = 0, h = 0, nodes = [], links = [], signals = [], mouse = null, moved = 0, glow = 0, before = 0, next = 0, lastY = scrollY;
     canvas.className = 'net';
