@@ -189,7 +189,7 @@
     // the network colour comes from --net in style.css, which changes with dark mode
     function tint() { NAVY = getComputedStyle(root).getPropertyValue('--net').trim(); }
     tint();
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', tint);
+    new MutationObserver(tint).observe(root, { attributeFilter: ['data-theme'] });
     var canvas = document.createElement('canvas'), pen = canvas.getContext('2d'),
         w = 0, h = 0, nodes = [], links = [], signals = [], mouse = null, moved = 0, glow = 0, before = 0, next = 0, lastY = scrollY;
     canvas.className = 'net';

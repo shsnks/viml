@@ -1,5 +1,5 @@
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{--ink:#0b1a33;--soft:#47566f;--navy:#022356;--sky:#399aea;--red:#710202;--link:#0b5cab;--line:#d3deeb;--mist:#eaf4fd;--draft:#f4c534;--page:#fff;--bar:#fffffff0;--title:#022356;--dim:#8391a9;--edge:#6f7f96;--face-on:#022356;--face-ink:#fff;--net:2,35,86;color-scheme:light dark}
+:root{--ink:#0b1a33;--soft:#47566f;--navy:#022356;--sky:#399aea;--red:#710202;--link:#0b5cab;--line:#d3deeb;--mist:#eaf4fd;--draft:#f4c534;--page:#fff;--bar:#fffffff0;--title:#022356;--dim:#8391a9;--edge:#6f7f96;--face-on:#022356;--face-ink:#fff;--net:2,35,86;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-padding-top:6rem;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--page);color:var(--ink);font:400 1.0625rem/1.6 Archivo,system-ui,sans-serif}
@@ -21,7 +21,15 @@ a:hover{text-decoration-thickness:2px}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 2rem;padding-block:.9rem}
 .top a{color:var(--title);text-decoration:none}
 .brand{display:flex;align-items:center;gap:.7rem;font-size:1.5rem;font-weight:800;font-stretch:125%;line-height:1.4}
+.brand{margin-right:auto}
 .brand img{display:block}
+.theme{position:relative;flex:none;width:3.5rem;height:1.9rem;padding:0;border:1px solid var(--edge);border-radius:1rem;background:var(--mist);color:var(--title);cursor:pointer}
+.theme::after{content:"";position:absolute;inset:-.45rem}
+.theme svg{position:absolute;top:50%;width:1rem;height:1rem;margin-top:-.5rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme svg:first-of-type{left:.42rem}
+.theme svg:last-of-type{right:.42rem}
+.theme i{position:absolute;top:.15rem;left:.15rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--sky);opacity:.45}
+.theme[aria-checked=true] i{left:auto;right:.15rem}
 nav{display:flex;flex-wrap:wrap;gap:0 1.5rem}
 nav a{padding-block:.4rem}
 .hero{background:var(--navy);color:#fff}
@@ -99,22 +107,24 @@ footer a{color:#fff;margin-right:1.25rem}
   .lead .face{max-width:9rem}
 }
 .news li:first-child{padding-top:0}
+@media(max-width:40rem){.top nav{order:1;flex-basis:100%}}
 @media(max-width:40rem){.members{gap:1.75rem 1.25rem}.members li{flex-direction:column;gap:.6rem}}
 @media(max-width:30rem){nav{gap:0 .8rem;font-size:.9rem}.news li{grid-template-columns:1fr;gap:0}}
-@media print{.net,.statement::after,footer::before{display:none}.top nav,.filter,.draft,footer{display:none}}
+@media print{.theme,.brand .night,.net,.statement::after,footer::before{display:none}.top nav,.filter,.draft,footer{display:none}}
 
-/* Dark mode: follows the visitor's device. The navy areas stay; the page around them turns to night blue */
-@media screen and (prefers-color-scheme:dark){
-  :root{--page:#060d1b;--bar:#060d1bf0;--ink:#e3eaf5;--soft:#a3b2c9;--title:#f2f6fc;--link:#7cc0f7;--red:#f07a72;--line:#1f3050;--mist:#12294a;--dim:#7385a3;--edge:#62779a;--face-on:#399aea;--face-ink:#04122b;--net:140,182,232}
-  .areas li:nth-child(5n+1){--card:#0f2f50}
-  .areas li:nth-child(5n+2){--card:#3c1c2a}
-  .areas li:nth-child(5n+3){--card:#382c17}
-  .areas li:nth-child(5n+4){--card:#222650}
-  .areas li:nth-child(5n){--card:#0f3638}
-  .statement{--fade:clamp(14rem,50vh,28rem)}
-  footer{--fade:clamp(12rem,40vh,24rem)}
-  .statement::after{background:linear-gradient(to bottom,rgb(2 35 86/1.000) 0%,rgb(2 35 86/0.993) 5%,rgb(2 35 86/0.972) 10%,rgb(2 35 86/0.939) 15%,rgb(2 35 86/0.896) 20%,rgb(2 35 86/0.844) 25%,rgb(2 35 86/0.784) 30%,rgb(2 35 86/0.718) 35%,rgb(2 35 86/0.648) 40%,rgb(2 35 86/0.575) 45%,rgb(2 35 86/0.500) 50%,rgb(2 35 86/0.425) 55%,rgb(2 35 86/0.352) 60%,rgb(2 35 86/0.282) 65%,rgb(2 35 86/0.216) 70%,rgb(2 35 86/0.156) 75%,rgb(2 35 86/0.104) 80%,rgb(2 35 86/0.061) 85%,rgb(2 35 86/0.028) 90%,rgb(2 35 86/0.007) 95%,rgb(2 35 86/0.000) 100%)}
-  footer::before{background:linear-gradient(to top,rgb(2 35 86/1.000) 0%,rgb(2 35 86/0.993) 5%,rgb(2 35 86/0.972) 10%,rgb(2 35 86/0.939) 15%,rgb(2 35 86/0.896) 20%,rgb(2 35 86/0.844) 25%,rgb(2 35 86/0.784) 30%,rgb(2 35 86/0.718) 35%,rgb(2 35 86/0.648) 40%,rgb(2 35 86/0.575) 45%,rgb(2 35 86/0.500) 50%,rgb(2 35 86/0.425) 55%,rgb(2 35 86/0.352) 60%,rgb(2 35 86/0.282) 65%,rgb(2 35 86/0.216) 70%,rgb(2 35 86/0.156) 75%,rgb(2 35 86/0.104) 80%,rgb(2 35 86/0.061) 85%,rgb(2 35 86/0.028) 90%,rgb(2 35 86/0.007) 95%,rgb(2 35 86/0.000) 100%)}
+/* Dark mode: theme.js sets data-theme from the switch or the visitor's device. The navy areas stay; the page around them turns to night blue */
+@media screen{
+  [data-theme=dark]{color-scheme:dark;--page:#060d1b;--bar:#060d1bf0;--ink:#e3eaf5;--soft:#a3b2c9;--title:#f2f6fc;--link:#7cc0f7;--red:#f07a72;--line:#1f3050;--mist:#12294a;--dim:#7385a3;--edge:#62779a;--face-on:#399aea;--face-ink:#04122b;--net:140,182,232}
+  [data-theme=dark] .areas li:nth-child(5n+1){--card:#0f2f50}
+  [data-theme=dark] .areas li:nth-child(5n+2){--card:#3c1c2a}
+  [data-theme=dark] .areas li:nth-child(5n+3){--card:#382c17}
+  [data-theme=dark] .areas li:nth-child(5n+4){--card:#222650}
+  [data-theme=dark] .areas li:nth-child(5n){--card:#0f3638}
+  [data-theme=dark] .statement{--fade:clamp(14rem,50vh,28rem)}
+  [data-theme=dark] footer{--fade:clamp(12rem,40vh,24rem)}
+  [data-theme=dark] .statement::after{background:linear-gradient(to bottom,rgb(2 35 86/1.000) 0%,rgb(2 35 86/0.993) 5%,rgb(2 35 86/0.972) 10%,rgb(2 35 86/0.939) 15%,rgb(2 35 86/0.896) 20%,rgb(2 35 86/0.844) 25%,rgb(2 35 86/0.784) 30%,rgb(2 35 86/0.718) 35%,rgb(2 35 86/0.648) 40%,rgb(2 35 86/0.575) 45%,rgb(2 35 86/0.500) 50%,rgb(2 35 86/0.425) 55%,rgb(2 35 86/0.352) 60%,rgb(2 35 86/0.282) 65%,rgb(2 35 86/0.216) 70%,rgb(2 35 86/0.156) 75%,rgb(2 35 86/0.104) 80%,rgb(2 35 86/0.061) 85%,rgb(2 35 86/0.028) 90%,rgb(2 35 86/0.007) 95%,rgb(2 35 86/0.000) 100%)}
+  [data-theme=dark] footer::before{background:linear-gradient(to top,rgb(2 35 86/1.000) 0%,rgb(2 35 86/0.993) 5%,rgb(2 35 86/0.972) 10%,rgb(2 35 86/0.939) 15%,rgb(2 35 86/0.896) 20%,rgb(2 35 86/0.844) 25%,rgb(2 35 86/0.784) 30%,rgb(2 35 86/0.718) 35%,rgb(2 35 86/0.648) 40%,rgb(2 35 86/0.575) 45%,rgb(2 35 86/0.500) 50%,rgb(2 35 86/0.425) 55%,rgb(2 35 86/0.352) 60%,rgb(2 35 86/0.282) 65%,rgb(2 35 86/0.216) 70%,rgb(2 35 86/0.156) 75%,rgb(2 35 86/0.104) 80%,rgb(2 35 86/0.061) 85%,rgb(2 35 86/0.028) 90%,rgb(2 35 86/0.007) 95%,rgb(2 35 86/0.000) 100%)}
+  [data-theme=dark] .brand .day,:root:not([data-theme=dark]) .brand .night{display:none}
 }
 
 /* Motion: everything here is off when the visitor asks for reduced motion */

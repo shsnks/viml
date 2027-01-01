@@ -17,6 +17,8 @@ Photos: put the file in `docs/assets/img/people/` and add `photo: assets/img/peo
 
 Yellow "confirm" tags mark text that needs a check. Delete a `draft: true` entry (or `intro_draft`, `phone_draft`, `openings_draft` in `lab.yml`) to remove one tag, or set `show_drafts: false` in `docs/_config.yml` to hide them all.
 
+Light and dark mode: `docs/assets/theme.js` runs the switch in the menu. The dark colours are in the "Dark mode" part of `docs/assets/style.css`.
+
 Animations live in `docs/assets/motion.js` and the last part of `docs/assets/style.css`. `docs/assets/lenis.min.js` is the [Lenis](https://github.com/darkroomengineering/lenis) library (MIT License) that smooths mouse wheel scrolling. They switch off for visitors whose device asks for reduced motion.
 
 ## Publish
