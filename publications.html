@@ -1,0 +1,14 @@
+---
+layout: default
+title: Publications
+description: Papers, preprints and patents from the VIML lab.
+---
+<div class="wrap filter" id="filter" hidden>
+  <label>Search<input id="q" type="search" placeholder="Title, author or venue"></label>
+  <label>Area<select id="area"><option value="">All areas</option>{% for a in site.data.research %}<option value="{{ a.id }}">{{ a.name }}</option>{% endfor %}</select></label>
+  <p id="count" role="status"></p>
+</div>
+<section class="wrap split pubgroup"><h2>Preprints</h2><ol class="pubs">{% for p in site.data.publications %}{% if p.kind == "preprint" %}{% include pub.html p=p %}{% endif %}{% endfor %}</ol></section>
+{% assign pubs = site.data.publications | where: "kind", "published" %}{% assign years = pubs | group_by: "year" %}{% for y in years %}<section class="wrap split pubgroup"><h2>{{ y.name }}</h2><ol class="pubs">{% for p in y.items %}{% include pub.html p=p %}{% endfor %}</ol></section>{% endfor %}
+<section class="wrap split"><h2>Patents</h2><ul class="rows">{% for p in site.data.patents %}<li><strong>{{ p.title | escape }}</strong><span>{{ p.authors }}</span><span>{{ p.status }}</span></li>{% endfor %}</ul></section>
+<script src="assets/filter.js"></script>

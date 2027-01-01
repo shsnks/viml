@@ -1,0 +1,23 @@
+short: VIML
+name: Visual Intelligence and Machine Learning Group
+institute: Indian Institute of Technology Mandi
+school: School of Computing and Electrical Engineering (SCEE)
+intro: We study how machines can see and learn, and build methods that hold up outside the lab, from road cameras and drones to clinics and forensic work.
+intro_draft: true
+logo: assets/img/viml-logo.svg   # file to share; the animated copy on the home page is _includes/logo.svg
+mark: assets/img/viml-mark.svg   # letters only, page header
+email_user: dineshsingh
+email_domain: iitmandi.ac.in
+phone: 01905-267222
+phone_draft: true
+address:
+  - School of Computing and Electrical Engineering (SCEE)
+  - Indian Institute of Technology Mandi
+  - Mandi, Himachal Pradesh 175005, India
+links:
+  - {label: VIML on LinkedIn, url: "https://www.linkedin.com/in/viml-iitmandi/"}
+  - {label: Faculty page, url: "https://faculty.iitmandi.ac.in/~dineshsingh/"}
+# Add an entry to show an opening on the Contact page:
+# - {title: PhD position, text: "What, who and by when", url: "https://..."}
+openings: []
+openings_draft: true

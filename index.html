@@ -1,0 +1,27 @@
+---
+layout: default
+title: Home
+home: true
+description: The Visual Intelligence and Machine Learning Group at IIT Mandi.
+---
+<section class="hero"><div class="wrap">
+  <div class="intro">
+    <h1>{{ site.data.lab.name }}</h1>
+    <p>{{ site.data.lab.short }} is a research group at {{ site.data.lab.institute }}, led by <a href="people.html">{{ site.data.people.lead.name }}</a>.</p>
+  </div>
+  {% include logo.svg %}
+</div></section>
+<section class="statement" data-scrub="read"><div class="wrap">
+  <p><span class="words">{{ site.data.lab.intro | escape }}</span>{% include draft.html on=site.data.lab.intro_draft %}</p>
+</div></section>
+<section class="stage" data-scrub="pin"><div class="wrap"><h2>Research</h2>
+  <ul class="areas">{% for a in site.data.research %}<li><a href="research.html#{{ a.id }}">{{ a.name }}</a><p>{{ a.text | escape }}{% include draft.html on=a.draft %}</p></li>{% endfor %}</ul>
+</div></section>
+<section class="wrap split"><h2>News</h2>
+  <div><ul class="news">{% for n in site.data.news limit:4 %}{% include news.html n=n %}{% endfor %}</ul>
+  <p class="more"><a href="news.html">All news</a></p></div>
+</section>
+<section class="wrap split"><h2>Recent papers</h2>
+  <div><ol class="pubs">{% for p in site.data.publications limit:4 %}{% include pub.html p=p %}{% endfor %}</ol>
+  <p class="more"><a href="publications.html">All publications</a></p></div>
+</section>

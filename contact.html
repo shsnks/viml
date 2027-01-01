@@ -1,0 +1,13 @@
+---
+layout: default
+title: Contact
+description: How to reach and join the VIML lab.
+---
+{% assign L = site.data.lab %}<section class="wrap split"><h2>Reach us</h2>
+  <div class="body"><p><strong>{{ site.data.people.lead.name }}</strong><br>{{ L.address | join: "<br>" }}</p>
+  <p>Email: {{ L.email_user }} [at] {{ L.email_domain }}<br>Phone: {{ L.phone }}{% include draft.html on=L.phone_draft %}</p></div>
+</section>
+<section class="wrap split"><h2>Join the lab</h2>
+  {% if L.openings.size > 0 %}<ul class="rows">{% for o in L.openings %}<li><strong>{{ o.title | escape }}</strong><span>{{ o.text | escape }}</span>{% if o.url %}<a href="{{ o.url }}">Details</a>{% endif %}</li>{% endfor %}</ul>
+  {% else %}<p class="body">No openings are listed right now.{% include draft.html on=L.openings_draft %}</p>{% endif %}
+</section>

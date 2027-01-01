@@ -1,0 +1,3 @@
+- {name: S2F, text: Paired dataset for skull-to-face matching, url: "https://github.com/singh-ml/IIT_Mandi_S2F"}
+- {name: DroneUP, text: Aerial dataset for unauthorized parking detection, url: "https://github.com/singh-ml/droneup"}
+- {name: IITMandi_Smell20, text: Readings from 11 smell sensors across 20 odour classes, url: "https://github.com/singh-ml/IITMandi_Smell20_Dataset"}

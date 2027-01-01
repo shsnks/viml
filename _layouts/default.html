@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.home %}{{ site.data.lab.short }}: {{ site.data.lab.name }}, IIT Mandi{% else %}{{ page.title }} | {{ site.data.lab.short }}, IIT Mandi{% endif %}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="{{ site.data.lab.mark }}" alt="" width="45" height="44">{{ site.data.lab.short }}</a>
+  <nav aria-label="Main">{% assign items = "Research,People,Publications,News,Contact" | split: "," %}{% for i in items %}<a href="{{ i | downcase }}.html"{% if page.title == i %} aria-current="page"{% endif %}>{{ i }}</a>{% endfor %}</nav>
+</div></header>
+<main id="main">
+{% unless page.home %}<div class="wrap pagehead" data-scrub="leave"><h1>{{ page.title }}</h1>{% if page.lede %}<p>{{ page.lede }}</p>{% endif %}</div>{% endunless %}
+{{ content }}
+</main>
+<footer><div class="wrap">
+  <p><strong>{{ site.data.lab.name }}</strong><br>{{ site.data.lab.institute }}</p>
+  <p>{% for l in site.data.lab.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+</div></footer>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/motion.js"></script>
+</body>
+</html>

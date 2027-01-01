@@ -1,0 +1,271 @@
+# Newest first. To add a paper, copy a block and change it.
+# areas: ids from research.yml. links: any of paper, code, data, book.
+
+- title: "From Attribute Alignment to Attribute Verification: GARNET for Text-Based Person Retrieval"
+  authors: "Sachin Kumar Bairwa, Vandita Dutt, Pranay, Dinesh Singh"
+  venue: "Winter Conference on Applications of Computer Vision (WACV)"
+  year: 2027
+  kind: published
+  areas: [human]
+
+- title: "MARC-Net: Masked Anticipatory Reconstruction with Contrastive Learning for Accident Anticipation"
+  authors: "Vandita Dutt, Sachin Kumar Bairwa, Dinesh Singh"
+  venue: "Winter Conference on Applications of Computer Vision (WACV)"
+  year: 2027
+  kind: published
+  areas: [transport]
+
+- title: "Improving Scene Text Recognition in Rainy Weather Conditions with Controlled Rain Realism and Text Readability"
+  authors: "Anandita Jamwal, Manikandan Ravikiran, Dinesh Singh, Rohit Saluja"
+  venue: "Array (Elsevier)"
+  year: 2026
+  kind: published
+  areas: []
+
+- title: "Cross-Domain Identity Representation for Skull to Face Matching with Benchmark DataSet"
+  authors: "Ravi Shankar Prasad, Dinesh Singh"
+  venue: "Journal of Visual Communication and Image Representation (Elsevier)"
+  year: 2026
+  kind: published
+  areas: [human]
+  links:
+    paper: "https://arxiv.org/abs/2507.08329"
+    data: "https://github.com/singh-ml/IIT_Mandi_S2F"
+
+- title: "SPOT-Face: Forensic Face Identification using Attention Guided Optimal Transport"
+  authors: "Ravi Shankar Prasad, Dinesh Singh"
+  venue: "International Conference on Pattern Recognition (ICPR)"
+  year: 2026
+  kind: published
+  areas: [human]
+  links:
+    paper: "https://arxiv.org/abs/2601.09229"
+
+- title: "Multi-Split Quantum-Classical Normalizing Flows via Analytically Invertible Quantum Transforms"
+  authors: "Achal Jain, Abhijith Nair, Dinesh Singh"
+  venue: "International Joint Conference on Neural Networks (IJCNN)"
+  year: 2026
+  kind: published
+  areas: []
+
+- title: "Cranio-ID: Graph-based Craniofacial Identification via Automatic Landmark Annotation in 2D X-rays"
+  authors: "Ravi Shankar Prasad, Nandani Sharma, Dinesh Singh"
+  venue: "International Joint Conference on Neural Networks (IJCNN)"
+  year: 2026
+  kind: published
+  areas: [human, graph]
+  links:
+    paper: "https://arxiv.org/abs/2511.14411"
+
+- title: "NysReg-Gradient: Regularized Nyström-Gradient for Large-Scale Unconstrained Optimization and its Application"
+  authors: "Hardik Tankaria, Makoto Yamada, Dinesh Singh"
+  venue: "International Joint Conference on Neural Networks (IJCNN)"
+  year: 2026
+  kind: published
+  areas: [scalable]
+
+- title: "On-Device OSSN Detection Using Knowledge Distilled Low-Precision Neural Architectures"
+  authors: "Kajal Singh, Arnav Bhavsar, Dinesh Singh"
+  venue: "International Joint Conference on Neural Networks (IJCNN)"
+  year: 2026
+  kind: published
+  areas: [human, federated]
+
+- title: "Nys-Fed: Communication and Memory Efficient Nyström Approximated Curvature for Federated Learning"
+  authors: "Sagnik Ghosh, Hardik Tankaria, Arnav Bhavsar, Varun Dutt, Dinesh Singh"
+  venue: "International Joint Conference on Neural Networks (IJCNN)"
+  year: 2026
+  kind: published
+  areas: [federated, scalable]
+  links:
+    code: "https://github.com/sagnik04g/Nys-Fed"
+
+- title: "Distributed Computing and Intelligent Technology, 22nd International Conference, ICDCIT 2026, Proceedings"
+  authors: "Bapi Chatterjee, Kishore Kothapalli, Neeraj Mittal, Arul Murugan Natarajan, Dinesh Singh (editors)"
+  venue: "Lecture Notes in Computer Science 16420, Springer"
+  year: 2026
+  kind: published
+  areas: []
+  links:
+    book: "https://link.springer.com/book/10.1007/978-3-032-16632-6"
+
+- title: "Supervised Segmentation Model for Improved Detection of OSSN using Slit Lamp Images"
+  authors: "Kajal Singh, Shagun Bhatt, Ramkailash Gujar, Arnav Bhavsar, Dinesh Singh"
+  venue: "British Machine Vision Conference (BMVC)"
+  year: 2025
+  kind: published
+  areas: [human]
+
+- title: "Towards Scene Text Recognition in Rainy Weather Conditions"
+  authors: "Anandita Jamwal, Lalithya Koneti, Manikandan Ravikiran, Dinesh Singh, Rohit Saluja"
+  venue: "International Conference on Document Analysis and Recognition (ICDAR)"
+  year: 2025
+  kind: published
+  areas: []
+
+- title: "Drone-UP: Drone-based Unauthorized Parking Detection Method for Edge-devices"
+  authors: "Tarun Saini, Madhumita Guha, Sachin Kumar Bairwa, Vandita Dutt, Kajal Singh, Dinesh Singh"
+  venue: "International Joint Conference on Neural Networks (IJCNN)"
+  year: 2025
+  kind: published
+  areas: [transport, federated]
+  links:
+    data: "https://github.com/singh-ml/droneup"
+
+- title: "Para-X: Graph-based Facial Paralysis Detection using Structural Deformations of Facial Expression"
+  authors: "Nandani Sharma, Kajal Singh, Dinesh Singh"
+  venue: "International Joint Conference on Neural Networks (IJCNN)"
+  year: 2025
+  kind: published
+  areas: [human, graph]
+
+- title: "Tackling Data Heterogeneity in Federated Learning through Global Density Estimation"
+  authors: "Sagnik Ghosh, Avinash Kushwaha, Dinesh Singh"
+  venue: "IEEE International Conference on Big Data"
+  year: 2024
+  kind: published
+  areas: [federated]
+
+- title: "GraphLIME: Local Interpretable Model Explanations for Graph Neural Networks"
+  authors: "Qiang Huang, Makoto Yamada, Yuan Tian, Dinesh Singh, Yi Chang"
+  venue: "IEEE Transactions on Knowledge and Data Engineering, 35(7), 6968–6972"
+  year: 2023
+  kind: published
+  areas: [graph]
+  links:
+    paper: "https://ieeexplore.ieee.org/document/9811416"
+    code: "https://github.com/WilliamCCHuang/GraphLIME"
+
+- title: "FsNet: Feature Selection Network on High-dimensional Biological Data"
+  authors: "Dinesh Singh, Hector Climente-Gonzalez, Mathis Petrovich, Eiryo Kawakami, Makoto Yamada"
+  venue: "International Joint Conference on Neural Networks (IJCNN)"
+  year: 2023
+  kind: published
+  areas: [scalable]
+
+- title: "Graph Representation for Weakly-Supervised Spatio-Temporal Action Detection"
+  authors: "Dinesh Singh"
+  venue: "International Joint Conference on Neural Networks (IJCNN)"
+  year: 2023
+  kind: published
+  areas: [graph]
+
+- title: "Real-Time Detection of Motorcyclist without Helmet using Cascade of CNNs on Edge-device"
+  authors: "Dinesh Singh, C. Vishnu, C. Krishna Mohan"
+  venue: "IEEE Intelligent Transportation Systems Conference (ITSC)"
+  year: 2020
+  kind: published
+  areas: [transport, federated]
+
+- title: "Deep Spatio-Temporal Representation for Detection of Road Accident using Stacked Autoencoder"
+  authors: "Dinesh Singh, C. Krishna Mohan"
+  venue: "IEEE Transactions on Intelligent Transportation Systems, 20(3), 879–887"
+  year: 2019
+  kind: published
+  areas: [transport]
+
+- title: "Projection-SVM: Distributed Kernel Support Vector Machine for Big Data using Subspace Partitioning"
+  authors: "Dinesh Singh, C. Krishna Mohan"
+  venue: "IEEE International Conference on Big Data"
+  year: 2018
+  kind: published
+  areas: [scalable]
+
+- title: "Fast-BoW: Scaling Bag-of-Visual-Words Generation"
+  authors: "Dinesh Singh, Abhijeet Bhure, Sumit Mamtani, C. Krishna Mohan"
+  venue: "British Machine Vision Conference (BMVC)"
+  year: 2018
+  kind: published
+  areas: [scalable]
+
+- title: "Detection of Motorcyclists without Helmet in Videos using Convolutional Neural Network"
+  authors: "C. Vishnu, Dinesh Singh, C. Krishna Mohan, Ch. Sobhan Babu"
+  venue: "International Joint Conference on Neural Networks (IJCNN)"
+  year: 2017
+  kind: published
+  areas: [transport]
+
+- title: "Graph Formulation of Video Activities for Abnormal Activity Recognition"
+  authors: "Dinesh Singh, C. Krishna Mohan"
+  venue: "Pattern Recognition, 65, 265–272"
+  year: 2017
+  kind: published
+  areas: [graph]
+
+- title: "DiP-SVM: Distribution Preserving Kernel Support Vector Machine for Big Data"
+  authors: "Dinesh Singh, Debaditya Roy, C. Krishna Mohan"
+  venue: "IEEE Transactions on Big Data, 3(1), 79–90"
+  year: 2017
+  kind: published
+  areas: [scalable]
+
+- title: "Visual Big Data Analytics for Traffic Monitoring in Smart City"
+  authors: "Dinesh Singh, C. Vishnu, C. Krishna Mohan"
+  venue: "IEEE International Conference on Machine Learning and Applications (ICMLA)"
+  year: 2016
+  kind: published
+  areas: [transport]
+
+- title: "Spontaneous Facial Expression Recognition: A Part Based Approach"
+  authors: "Nazil Perveen, Dinesh Singh, C. Krishna Mohan"
+  venue: "IEEE International Conference on Machine Learning and Applications (ICMLA)"
+  year: 2016
+  kind: published
+  areas: [human]
+
+- title: "Distributed Quadratic Programming Solver for Kernel SVM using Genetic Algorithm"
+  authors: "Dinesh Singh, C. Krishna Mohan"
+  venue: "IEEE Congress on Evolutionary Computation (CEC)"
+  year: 2016
+  kind: published
+  areas: [scalable]
+
+- title: "Automatic Detection of Bike-riders without Helmet using Surveillance Videos in Real-time"
+  authors: "Kunal Dahiya, Dinesh Singh, C. Krishna Mohan"
+  venue: "International Joint Conference on Neural Networks (IJCNN)"
+  year: 2016
+  kind: published
+  areas: [transport]
+
+- title: "Collaborative IDS Framework for Cloud"
+  authors: "Dinesh Singh, Dhiren Patel, Borishaniya Bhavesh, Chirag Modi"
+  venue: "International Journal of Network Security, 18(4), 699–709"
+  year: 2016
+  kind: published
+  areas: []
+
+- title: "Do Vision Model See Like the Brain? A Comparison Across EEG Encoding Model"
+  authors: "Shashank Baghel, Kshitij Dwivedi, Dinesh Singh, Sanjeev Nara"
+  venue: "arXiv:2609.26512"
+  year: 2026
+  kind: preprint
+  areas: []
+  links:
+    paper: "https://arxiv.org/abs/2609.26512"
+
+- title: "Cranio-Diff: Diffusion-based Cross-domain Craniofacial Reconstruction with 2D X-ray Skull Guidance and Structural Identity Constraints"
+  authors: "Ravi Shankar Prasad, Naresh Gurjar, Shashank Baghel, Chirag, Dinesh Singh"
+  venue: "arXiv:2606.09699"
+  year: 2026
+  kind: preprint
+  areas: [human]
+  links:
+    paper: "https://arxiv.org/abs/2606.09699"
+
+- title: "FCR: Investigating Generative AI models for Forensic Craniofacial Reconstruction"
+  authors: "Ravi Shankar Prasad, Dinesh Singh"
+  venue: "arXiv:2508.18031"
+  year: 2025
+  kind: preprint
+  areas: [human]
+  links:
+    paper: "https://arxiv.org/abs/2508.18031"
+
+- title: "Exp-Graph: How Connections Learn Facial Attributes in Graph-based Expression Recognition"
+  authors: "Nandani Sharma, Dinesh Singh"
+  venue: "arXiv:2507.14608"
+  year: 2025
+  kind: preprint
+  areas: [human, graph]
+  links:
+    paper: "https://arxiv.org/abs/2507.14608"

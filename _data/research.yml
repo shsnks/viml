@@ -1,0 +1,21 @@
+# "id" links an area to publications: put the same id in a paper's "areas".
+- id: transport
+  name: Intelligent transportation systems
+  text: Reading traffic scenes from road cameras and drones. The work covers helmet violations, accident detection and anticipation, and unauthorized parking.
+  draft: true
+- id: human
+  name: Human-centric vision
+  text: Understanding people in images. Topics include person retrieval from text, facial expression and paralysis, skull-to-face identification, and eye lesion detection.
+  draft: true
+- id: scalable
+  name: Scalable machine learning
+  text: Training on data that is too large or too wide for standard methods, through distributed kernel machines, Nyström approximation and feature selection.
+  draft: true
+- id: federated
+  name: Federated and edge learning
+  text: Learning across devices that keep their own data, and running models on hardware with little memory and power.
+  draft: true
+- id: graph
+  name: Graph and explainable AI
+  text: Representing faces, scenes and videos as graphs, and explaining what graph neural networks base their decisions on.
+  draft: true

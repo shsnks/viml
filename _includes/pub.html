@@ -1,0 +1,5 @@
+<li class="pub" data-areas="{{ include.p.areas | join: ' ' }}">
+  <h3>{{ include.p.title | escape }}</h3>
+  <p class="authors">{{ include.p.authors | escape }}</p>
+  <p class="venue">{{ include.p.venue | escape }}, {{ include.p.year }}{% for l in include.p.links %} <a href="{{ l[1] }}" aria-label="{{ l[0] | capitalize }}: {{ include.p.title | escape }}">{{ l[0] | capitalize }}</a>{% endfor %}</p>
+</li>

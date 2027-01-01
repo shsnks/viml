@@ -1,0 +1,5 @@
+title: VIML
+# Shows the yellow "confirm" tags on text that still needs a check.
+# Set to false when everything is confirmed.
+show_drafts: true
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]
