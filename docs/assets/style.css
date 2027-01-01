@@ -78,6 +78,13 @@ nav a{padding-block:.4rem}
 .filter p{color:var(--soft);padding-bottom:.6rem}
 .draft{display:inline-block;background:var(--draft);color:var(--ink);font-size:.8125rem;line-height:1.3;font-weight:600;padding:.1rem .4rem;border-radius:.25rem;vertical-align:.1em;white-space:nowrap}
 footer{margin-top:3rem;background:var(--navy);color:#fff}
+/* navy melts into the white page below the intro and above the footer */
+.statement,footer{--fade:clamp(9rem,30vh,17rem);position:relative}
+.statement{margin-bottom:var(--fade)}
+footer{margin-top:calc(var(--fade) + 1rem)}
+.statement::after,footer::before{content:"";position:absolute;inset-inline:0;height:var(--fade);pointer-events:none}
+.statement::after{top:calc(100% - 1px);background:linear-gradient(to bottom,rgb(2 35 86/1.000) 0%,rgb(2 35 86/0.991) 10%,rgb(2 35 86/0.942) 20%,rgb(2 35 86/0.837) 30%,rgb(2 35 86/0.683) 40%,rgb(2 35 86/0.500) 50%,rgb(2 35 86/0.317) 60%,rgb(2 35 86/0.163) 70%,rgb(2 35 86/0.058) 80%,rgb(2 35 86/0.009) 90%,rgb(2 35 86/0.000) 100%)}
+footer::before{bottom:calc(100% - 1px);background:linear-gradient(to top,rgb(2 35 86/1.000) 0%,rgb(2 35 86/0.991) 10%,rgb(2 35 86/0.942) 20%,rgb(2 35 86/0.837) 30%,rgb(2 35 86/0.683) 40%,rgb(2 35 86/0.500) 50%,rgb(2 35 86/0.317) 60%,rgb(2 35 86/0.163) 70%,rgb(2 35 86/0.058) 80%,rgb(2 35 86/0.009) 90%,rgb(2 35 86/0.000) 100%)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 3rem;padding-block:2.25rem}
 footer a{color:#fff;margin-right:1.25rem}
 @media(max-width:48rem){
@@ -92,7 +99,7 @@ footer a{color:#fff;margin-right:1.25rem}
 .news li:first-child{padding-top:0}
 @media(max-width:40rem){.members{gap:1.75rem 1.25rem}.members li{flex-direction:column;gap:.6rem}}
 @media(max-width:30rem){nav{gap:0 .8rem;font-size:.9rem}.news li{grid-template-columns:1fr;gap:0}}
-@media print{.net{display:none}.top nav,.filter,.draft,footer{display:none}}
+@media print{.net,.statement::after,footer::before{display:none}.top nav,.filter,.draft,footer{display:none}}
 
 /* Motion: everything here is off when the visitor asks for reduced motion */
 nav a{border:0;background:linear-gradient(var(--sky),var(--sky)) 0 100%/0 3px no-repeat}
@@ -128,7 +135,7 @@ nav a[aria-current]{background-image:linear-gradient(var(--red),var(--red));back
 }
 .pinned>.wrap{position:sticky;top:var(--head,0px);height:calc(100svh - var(--head,0px))}
 .words.split-up span{opacity:clamp(.22,(var(--p)*(var(--n) + 5) - var(--i))/5,1)}
-.statement.live p{padding-block:9svh 18svh}
+.statement.live p{padding-block:9svh 10svh}
 .stage.pinned{height:360svh}
 .stage.pinned>.wrap{display:flex;flex-direction:column;justify-content:center;padding-block:1.5rem}
 .stage.pinned .areas{position:relative}
