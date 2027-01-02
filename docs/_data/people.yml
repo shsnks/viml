@@ -3,7 +3,7 @@
 lead:
   name: Dr. Dinesh Singh
   initials: DS
-  photo: ""
+  photo: assets/img/people/dinesh-singh.jpg
   roles:
     - {role: Assistant Professor, place: School of Computing and Electrical Engineering (SCEE), url: "https://scee.iitmandi.ac.in/"}
     - {role: Affiliate faculty, place: Centre for Human Computer Interaction (CHCI), url: "https://chci.iitmandi.ac.in/"}
