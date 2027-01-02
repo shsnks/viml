@@ -188,6 +188,15 @@ html.lenis,html.lenis body{height:auto}
 .sun{fill:color-mix(in srgb,#ffb014 var(--gold),color-mix(in srgb,#fff0b8 var(--pale),#399aea));stroke:color-mix(in srgb,#dd6200 calc(var(--heat)*100%),#021c47)}
 .halo{stroke:none;opacity:var(--heat);transform-origin:628px 629px;transform:scale(calc(.45 + var(--heat)*.55))}
 .disc{stroke:none;opacity:max(var(--heat)*2 - 1,0)}
+/* hidden message for anyone who keeps the sun spinning for 30 seconds */
+.prize{width:min(30rem,calc(100vw - 2.5rem));padding:2.75rem 2rem 2.25rem;border:0;border-radius:1.5rem;background:var(--navy);color:#fff;text-align:center;overflow:visible;box-shadow:0 1.5rem 4rem rgb(2 12 32/.45)}
+.prize[open]{animation:pop .5s cubic-bezier(.2,1.3,.4,1)}
+.prize::backdrop{background:rgb(3 12 30/.6)}
+.prize h2{color:#fff;font-size:clamp(1.8rem,7vw,2.6rem);line-height:1.1;letter-spacing:-.02em}
+.prize p{margin-top:.75rem;font-size:1.25rem;line-height:1.4}
+.prize button{margin-top:1.75rem;padding:.7rem 1.4rem;border:0;border-radius:2rem;background:var(--sky);color:#04122b;font:inherit;font-weight:650;cursor:pointer}
+.prize button:hover{background:#6bb6f3}
+.prize i{position:fixed;left:50%;top:50%;width:.6rem;height:.95rem;margin:-.5rem;border-radius:.1rem;pointer-events:none}
 /* The network is one fixed canvas: behind all content, so the navy areas cover it */
 body{isolation:isolate}
 .net{position:fixed;z-index:-1;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s ease-out;pointer-events:none}

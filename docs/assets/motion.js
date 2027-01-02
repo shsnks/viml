@@ -102,9 +102,10 @@
   var sun = document.querySelector('.seal .sun');
   if (sun) (function () {
     var TOP = 1300;      // degrees per second; any faster and a 60 Hz screen shows it turning backwards
+    var PRIZE = 30;      // seconds of spinning, without a pause, that open the hidden message
     var COAST = 0.9;     // seconds it takes to lose about two thirds of its speed
     var seal = sun.closest('.seal'), core = sun.querySelector('.core'), rays = sun.querySelector('.rays'),
-        angle = 0, speed = 0, last = null, moved = 0, frame = 0, before = 0, trails = [], heat = 0;
+        angle = 0, speed = 0, last = null, moved = 0, frame = 0, before = 0, trails = [], heat = 0, spun = 0;
     [1, 2, 3].forEach(function () {
       var t = rays.cloneNode(true);
       t.setAttribute('class', 'trail');
@@ -142,6 +143,9 @@
     function tick(now) {
       var dt = Math.min(0.05, (now - before) / 1000);
       before = now;
+      // only turning it by hand counts, not coasting; a pause of two seconds starts the count again
+      if (now - moved > 2000) spun = 0;
+      else if (now - moved < 250 && Math.abs(speed) > 90 && (spun += dt) >= PRIZE) { spun = 0; celebrate(); }
       speed *= Math.exp(-dt / COAST);
       // glows from half speed, in full light from 80% of top speed
       var glow = Math.max(0, Math.min(1, (Math.abs(speed) / TOP - 0.5) / 0.3));
@@ -155,6 +159,30 @@
       draw();
       frame = requestAnimationFrame(tick);
     }
+    function celebrate() {
+      var box = document.querySelector('.prize');
+      if (!box) {
+        box = document.createElement('dialog');
+        box.className = 'prize';
+        box.setAttribute('aria-labelledby', 'prize-title');
+        box.innerHTML = '<h2 id="prize-title">Congratulations!</h2><p>You have published a CVPR.</p><button type="button">Back to the lab</button>';
+        box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('button')) box.close(); });
+        document.body.append(box);
+      }
+      if (box.open || !box.showModal) return;
+      box.showModal();
+      var colours = ['#399aea', '#ffb52e', '#f07a72', '#ffffff', '#1f6fc4'];
+      for (var i = 0; i < 90; i++) {
+        var bit = document.createElement('i'), side = (Math.random() - 0.5) * innerWidth * 0.9, up = -innerHeight * (0.15 + Math.random() * 0.4);
+        bit.style.background = colours[i % colours.length];
+        box.append(bit);
+        bit.animate([
+          { transform: 'translate(0,0) rotate(0)', opacity: 1, easing: 'cubic-bezier(.1,.7,.4,1)' },
+          { transform: 'translate(' + side * 0.8 + 'px,' + up + 'px) rotate(' + side + 'deg)', opacity: 1, offset: 0.3, easing: 'cubic-bezier(.5,0,.8,.6)' },
+          { transform: 'translate(' + side + 'px,' + innerHeight * 0.65 + 'px) rotate(' + side * 4 + 'deg)', opacity: 0.9 }
+        ], { duration: 2400 + Math.random() * 1600, fill: 'forwards' }).onfinish = function () { this.effect.target.remove(); };
+      }
+    }
     function follow(e) {
       if (e.pointerType === 'touch' && !grab.hasPointerCapture(e.pointerId)) return;
       var c = core.getBoundingClientRect(),
@@ -166,6 +194,7 @@
             wanted = step / (here.t - last.t) * 1000;
         wanted *= 1 + Math.min(1, Math.abs(wanted) / 700); // quick circles get an extra push
         speed += (Math.max(-TOP, Math.min(TOP, wanted)) - speed) * 0.35;
+        if (performance.now() - moved > 2000) spun = 0;
         moved = performance.now();
         if (!frame) { before = moved; frame = requestAnimationFrame(tick); }
       } else if (last && here.t === last.t) return;
