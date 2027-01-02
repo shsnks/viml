@@ -32,6 +32,8 @@ a:hover{text-decoration-thickness:2px}
 .theme[aria-checked=true] i{left:auto;right:.15rem}
 nav{display:flex;flex-wrap:wrap;gap:0 1.5rem}
 nav a{padding-block:.4rem}
+/* News stands out in the menu */
+.top nav a[href="news.html"]{color:var(--red);font-weight:650}
 .hero{background:var(--navy);color:#fff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:3rem;align-items:center;padding-block:3rem 4rem}
 .hero p{max-width:34rem;margin-top:1.5rem;font-size:1.2rem;line-height:1.5}
@@ -58,7 +60,6 @@ nav a{padding-block:.4rem}
 .areas a:hover{color:var(--link);text-decoration:underline}
 .news li{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:1rem;padding-block:.6rem;max-width:48rem}
 .when,.authors,.venue,.rows span:not(.draft),.members div>span:not(.draft),.interns dd,.related{color:var(--soft)}
-.news li>:not(.when){color:var(--red)}
 .more{margin-top:1.25rem;font-weight:600}
 .pub{max-width:48rem}
 .pub+.pub{margin-top:1.5rem}
@@ -112,7 +113,7 @@ footer a{color:#fff;margin-right:1.25rem}
   .lead .face{max-width:9rem}
 }
 .news li:first-child{padding-top:0}
-@media(max-width:40rem){.top nav{order:1;flex-basis:100%}}
+@media(max-width:44rem){.top nav{order:1;flex-basis:100%}}
 @media(max-width:40rem){.members{gap:1.75rem 1.25rem}.members li{flex-direction:column;gap:.6rem}}
 @media(max-width:30rem){nav{gap:0 .8rem;font-size:.9rem}.news li{grid-template-columns:1fr;gap:0}}
 @media print{.runaway,.theme,.brand .night,.net,.statement::after,footer::before{display:none}.top nav,.filter,.draft,footer{display:none}}
