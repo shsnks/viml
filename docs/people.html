@@ -5,7 +5,7 @@ description: Faculty, students, staff and alumni of the VIML lab.
 ---
 {% assign L = site.data.people.lead %}<section class="wrap lead">
   {% if L.photo != "" %}<img class="face" src="{{ L.photo }}" alt="{{ L.name }}">{% else %}<span class="face" aria-hidden="true">{{ L.initials }}</span>{% endif %}
-  <div><h2>{{ L.name }}</h2><p class="body">{{ L.role }}<br>{{ L.also }}</p><p class="body">{{ L.bio | escape }}</p>
+  <div><h2>{{ L.name }}</h2><p class="body">{% for r in L.roles %}{{ r.role }}, <a href="{{ r.url }}">{{ r.place }}</a>, IIT Mandi{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p><p class="body">{{ L.bio | escape }}</p>
   <p class="links">{% for l in L.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p></div>
 </section>
 {% for g in site.data.people.groups %}<section class="wrap split"><h2>{{ g.title }}</h2>
