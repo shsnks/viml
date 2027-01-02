@@ -22,6 +22,10 @@ a:hover{text-decoration-thickness:2px}
 .top a{color:var(--title);text-decoration:none}
 .brand{display:flex;align-items:center;gap:.7rem;font-size:1.5rem;font-weight:800;font-stretch:125%;line-height:1.4}
 .brand{margin-right:auto}
+.institute{flex:none;margin-block:-.35rem;padding-right:1.1rem;margin-right:-.9rem;border-right:1px solid var(--line)}
+.institute img{display:block;width:auto;height:3.4rem}
+@media(max-width:44rem){.institute{padding-right:.8rem;margin-right:-1.2rem}.institute img{height:2.8rem}}
+@media(max-width:22rem){.top .wrap{column-gap:1.4rem}.institute{padding-right:.6rem;margin-right:-.8rem}.institute img{height:2.3rem}.brand{gap:.4rem;font-size:1.25rem}}
 .brand img{display:block}
 .theme{position:relative;flex:none;width:3.5rem;height:1.9rem;padding:0;border:1px solid var(--edge);border-radius:1rem;background:var(--mist);color:var(--title);cursor:pointer}
 .theme::after{content:"";position:absolute;inset:-.45rem}
@@ -113,7 +117,7 @@ footer a{color:#fff;margin-right:1.25rem}
   .lead .face{max-width:9rem}
 }
 .news li:first-child{padding-top:0}
-@media(max-width:44rem){.top nav{order:1;flex-basis:100%}}
+@media(max-width:54rem){.top nav{order:1;flex-basis:100%}}
 @media(max-width:40rem){.members{gap:1.75rem 1.25rem}.members li{flex-direction:column;gap:.6rem}}
 @media(max-width:30rem){nav{gap:0 .8rem;font-size:.9rem}.news li{grid-template-columns:1fr;gap:0}}
 @media print{.runaway,.theme,.brand .night,.net,.statement::after,footer::before{display:none}.top nav,.filter,.draft,footer{display:none}}
@@ -130,6 +134,7 @@ footer a{color:#fff;margin-right:1.25rem}
   [data-theme=dark] footer{--fade:clamp(12rem,40vh,24rem)}
   [data-theme=dark] .statement::after{background:linear-gradient(to bottom,rgb(2 35 86/1.000) 0%,rgb(2 35 86/0.993) 5%,rgb(2 35 86/0.972) 10%,rgb(2 35 86/0.939) 15%,rgb(2 35 86/0.896) 20%,rgb(2 35 86/0.844) 25%,rgb(2 35 86/0.784) 30%,rgb(2 35 86/0.718) 35%,rgb(2 35 86/0.648) 40%,rgb(2 35 86/0.575) 45%,rgb(2 35 86/0.500) 50%,rgb(2 35 86/0.425) 55%,rgb(2 35 86/0.352) 60%,rgb(2 35 86/0.282) 65%,rgb(2 35 86/0.216) 70%,rgb(2 35 86/0.156) 75%,rgb(2 35 86/0.104) 80%,rgb(2 35 86/0.061) 85%,rgb(2 35 86/0.028) 90%,rgb(2 35 86/0.007) 95%,rgb(2 35 86/0.000) 100%)}
   [data-theme=dark] footer::before{background:linear-gradient(to top,rgb(2 35 86/1.000) 0%,rgb(2 35 86/0.993) 5%,rgb(2 35 86/0.972) 10%,rgb(2 35 86/0.939) 15%,rgb(2 35 86/0.896) 20%,rgb(2 35 86/0.844) 25%,rgb(2 35 86/0.784) 30%,rgb(2 35 86/0.718) 35%,rgb(2 35 86/0.648) 40%,rgb(2 35 86/0.575) 45%,rgb(2 35 86/0.500) 50%,rgb(2 35 86/0.425) 55%,rgb(2 35 86/0.352) 60%,rgb(2 35 86/0.282) 65%,rgb(2 35 86/0.216) 70%,rgb(2 35 86/0.156) 75%,rgb(2 35 86/0.104) 80%,rgb(2 35 86/0.061) 85%,rgb(2 35 86/0.028) 90%,rgb(2 35 86/0.007) 95%,rgb(2 35 86/0.000) 100%)}
+  [data-theme=dark] .institute img{background:#fff;padding:.2rem .3rem;border-radius:.4rem} /* its dark grey would vanish on night blue */
   [data-theme=dark] .brand .day,:root:not([data-theme=dark]) .brand .night{display:none}
 }
 
@@ -161,7 +166,7 @@ nav a[aria-current]{background-image:linear-gradient(var(--red),var(--red));back
   .chars path{animation:fade .45s calc(.6s + var(--i)*26ms) ease-out both}
 }
 /* Scroll-linked motion. motion.js sets --p (0 to 1) and only pins a section when it fits the screen */
-@media(min-width:48.01rem){
+@media(min-width:54.01rem){
   .top{position:sticky;top:0;z-index:1;background:var(--bar);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6)}
   .split>h2{align-self:start;position:sticky;top:6rem}
 }
