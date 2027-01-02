@@ -102,10 +102,12 @@
   var sun = document.querySelector('.seal .sun');
   if (sun) (function () {
     var TOP = 1300;      // degrees per second; any faster and a 60 Hz screen shows it turning backwards
+    var ESCAPE = 10;     // seconds of spinning, without a pause, after which the sun breaks out and runs around
+    var FREE = 15;       // seconds it stays out once the spinning stops
     var PRIZE = 30;      // seconds of spinning, without a pause, that open the hidden message
     var COAST = 0.9;     // seconds it takes to lose about two thirds of its speed
     var seal = sun.closest('.seal'), core = sun.querySelector('.core'), rays = sun.querySelector('.rays'),
-        angle = 0, speed = 0, last = null, moved = 0, frame = 0, before = 0, trails = [], heat = 0, spun = 0;
+        angle = 0, speed = 0, last = null, moved = 0, frame = 0, before = 0, trails = [], heat = 0, spun = 0, runaway = null;
     [1, 2, 3].forEach(function () {
       var t = rays.cloneNode(true);
       t.setAttribute('class', 'trail');
@@ -145,7 +147,11 @@
       before = now;
       // only turning it by hand counts, not coasting; a pause of two seconds starts the count again
       if (now - moved > 2000) spun = 0;
-      else if (now - moved < 250 && Math.abs(speed) > 90 && (spun += dt) >= PRIZE) { spun = 0; celebrate(); }
+      else if (now - moved < 250 && Math.abs(speed) > 90) {
+        spun += dt;
+        if (spun >= PRIZE) { spun = 0; if (runaway) runaway.home(); celebrate(); }
+        else if (spun >= ESCAPE && !runaway) escape();
+      }
       speed *= Math.exp(-dt / COAST);
       // glows from half speed, in full light from 80% of top speed
       var glow = Math.max(0, Math.min(1, (Math.abs(speed) / TOP - 0.5) / 0.3));
@@ -158,6 +164,57 @@
       }
       draw();
       frame = requestAnimationFrame(tick);
+    }
+    function centre() { var c = core.getBoundingClientRect(); return { x: c.left + c.width / 2, y: c.top + c.height / 2 }; }
+    // The sun leaves the logo and runs around the window. Catch it, or wait, and it goes back.
+    function escape() {
+      var box = document.createElement('button'), art = core.cloneNode(), face = disc.cloneNode(), p = centre(),
+          size = Math.max(52, core.getBoundingClientRect().width * 2.05), half = size / 2,
+          way = Math.random() * 6.283, want = way, turnAt = 0, pace = 0, goal = 500, spin = angle, was = performance.now(), back = null;
+      box.type = 'button';
+      box.className = 'runaway';
+      box.setAttribute('aria-label', 'Catch the sun');
+      box.style.width = box.style.height = size + 'px';
+      box.innerHTML = '<svg viewBox="503 504 250 250" aria-hidden="true"></svg>';
+      box.firstChild.append(rays.cloneNode(true), art, face);
+      document.body.append(box);
+      seal.classList.add('empty');
+      function home() { if (!back) back = { x: p.x, y: p.y, t: 0 }; }
+      function run(now) {
+        var dt = Math.min(0.05, (now - was) / 1000);
+        was = now;
+        if (!back && now - moved > FREE * 1000) home();
+        if (back) {
+          back.t += dt / 0.9;
+          var k = Math.min(1, back.t), to = centre();
+          k = k * k * (3 - 2 * k);
+          p.x = back.x + (to.x - back.x) * k;
+          p.y = back.y + (to.y - back.y) * k;
+          spin += 700 * dt * (1 - k);
+          if (back.t >= 1) { box.remove(); seal.classList.remove('empty'); runaway = null; spun = 0; return; }
+        } else {
+          if (now > turnAt) { // a new direction and pace every little while
+            want = way + (Math.random() - 0.5) * 4;
+            goal = 260 + Math.random() * 560;
+            turnAt = now + 350 + Math.random() * 900;
+          }
+          way += (want - way) * (1 - Math.exp(-dt * 5));
+          pace += (goal - pace) * (1 - Math.exp(-dt * 4));
+          var vx = Math.cos(way), vy = Math.sin(way), x = p.x + vx * pace * dt, y = p.y + vy * pace * dt, w = root.clientWidth, h = innerHeight;
+          if (x < half || x > w - half) { vx = x < half ? Math.abs(vx) : -Math.abs(vx); want = way = Math.atan2(vy, vx); }
+          if (y < half || y > h - half) { vy = y < half ? Math.abs(vy) : -Math.abs(vy); want = way = Math.atan2(vy, vx); }
+          p.x = Math.max(half, Math.min(w - half, x));
+          p.y = Math.max(half, Math.min(h - half, y));
+          spin += (vx < 0 ? -1 : 1) * pace * 1.2 * dt; // rolls the way it runs
+        }
+        box.style.transform = 'translate(' + (p.x - half).toFixed(1) + 'px,' + (p.y - half).toFixed(1) + 'px)';
+        box.firstChild.style.transform = 'rotate(' + spin.toFixed(1) + 'deg)';
+        requestAnimationFrame(run);
+      }
+      box.addEventListener('pointerdown', function (e) { e.preventDefault(); home(); });
+      box.addEventListener('click', home);
+      runaway = { home: home };
+      requestAnimationFrame(run);
     }
     function celebrate() {
       var box = document.querySelector('.prize');
