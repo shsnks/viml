@@ -103,7 +103,7 @@
   if (sun) (function () {
     var TOP = 1300;      // degrees per second; any faster and a 60 Hz screen shows it turning backwards
     var ESCAPE = 10;     // seconds of spinning, without a pause, after which the sun breaks out and runs around
-    var FREE = 15;       // seconds it stays out once the spinning stops
+    var FREE = 5;        // seconds it stays out once the spinning stops
     var PRIZE = 30;      // seconds of spinning, without a pause, that open the hidden message
     var COAST = 0.9;     // seconds it takes to lose about two thirds of its speed
     var seal = sun.closest('.seal'), core = sun.querySelector('.core'), rays = sun.querySelector('.rays'),
