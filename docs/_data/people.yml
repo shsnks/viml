@@ -1,4 +1,5 @@
 # Add photo: assets/img/people/name.jpg to any person. Without one, initials show.
+# Add scholar: ID to show the Google Scholar symbol. The ID is the part after user= in the profile address.
 lead:
   name: Dr. Dinesh Singh
   initials: DS
@@ -20,8 +21,8 @@ groups:
       - {name: Rishav Kumar, since: Aug 2024, with: Dr. Pratim Kundu}
       - {name: Sachin Kumar Bairwa, since: Aug 2024}
       - {name: Shagun Bhatt, since: Aug 2024}
-      - {name: Ravi Shankar Prasad, since: Aug 2023, url: "https://sites.google.com/students.iitmandi.ac.in/ravi-shankar-prasad/bio"}
-      - {name: Nandani Sharma, since: Feb 2023}
+      - {name: Ravi Shankar Prasad, scholar: KL5XgKgAAAAJ, since: Aug 2023, url: "https://sites.google.com/students.iitmandi.ac.in/ravi-shankar-prasad/bio"}
+      - {name: Nandani Sharma, scholar: 3oxxBGQAAAAJ, since: Feb 2023}
       - {name: Anandita Jamwal, since: Feb 2023, with: Dr. Rohit Saluja}
       - {name: Vandita Dutt, since: Feb 2023, with: Dr. Rohit Saluja}
   - title: M.Tech students
@@ -29,7 +30,7 @@ groups:
       - {name: Shreya Agrawal, since: Aug 2026, note: M.Tech by Research}
       - {name: Chirag, since: Aug 2026, note: "M.Tech CSE, skull-to-face reconstruction"}
       - {name: Priyanshu Raj Mall, since: Jan 2026, note: M.Tech by Research, with: Dr. Sanjeev Nara}
-      - {name: Shashank Baghel, since: Aug 2025, note: M.Tech by Research, with: Dr. Sanjeev Nara}
+      - {name: Shashank Baghel, scholar: CUKbgVsAAAAJ, since: Aug 2025, note: M.Tech by Research, with: Dr. Sanjeev Nara}
       - {name: Pranay, since: Aug 2024, note: M.Tech by Research}
       - {name: Dipanshu, since: Aug 2024, note: "M.Tech by Research, Project Associate-I since Feb 2025", draft: true}
   - title: Project staff
@@ -45,7 +46,7 @@ alumni:
   - {name: Sidhant, role: M.Tech CSE, years: "2025–26", work: Computer Vision Application in Intelligent Transportation Systems}
   - {name: Achal Jain and Abhijith Raju Nair, role: B.Tech CSE, years: "2025–26", work: Hybrid Quantum Normalizing Flows}
   - {name: Sagnik Ghosh, role: "M.Tech by Research, Project Associate-I", years: "2023–25", work: Efficient Federated Learning using Density Estimation and Approximate Curvature}
-  - {name: Hardik Tankaria, role: Visiting Research Associate, years: "2025"}
+  - {name: Hardik Tankaria, scholar: Tx4DHMQAAAAJ, role: Visiting Research Associate, years: "2025"}
   - {name: Shivam Shrivastav, role: MSc Applied Mathematics, years: "2024–25", work: Image Segmentation Using Clustering}
   - {name: Madhumita Guha, role: M.Tech CSP, years: "2023–24", work: Automatic Detection of Unauthorized Parked Vehicles using Drone-Based Surveillance Videos, now: "Deputy Manager, Mahindra and Mahindra Ltd."}
   - {name: Aryan Ali and Vivek Jaiswal, role: B.Tech DSE, years: "2023–24", work: Chest X-ray Analysis}

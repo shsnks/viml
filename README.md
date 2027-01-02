@@ -15,6 +15,8 @@ A static site built by GitHub Pages. There is nothing to install: edit a file on
 
 Photos: put the file in `docs/assets/img/people/` and add `photo: assets/img/people/name.jpg` to that person.
 
+Google Scholar: add `scholar: ID` to that person. The ID is the part after `user=` in the profile address, such as `KL5XgKgAAAAJ`.
+
 Yellow "confirm" tags mark text that needs a check. Delete a `draft: true` entry (or `intro_draft`, `phone_draft`, `openings_draft` in `lab.yml`) to remove one tag, or set `show_drafts: false` in `docs/_config.yml` to hide them all.
 
 Light and dark mode: `docs/assets/theme.js` runs the switch in the menu. The dark colours are in the "Dark mode" part of `docs/assets/style.css`.

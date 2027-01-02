@@ -78,6 +78,10 @@ nav a{padding-block:.4rem}
 .members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 2rem}
 .members li{display:flex;gap:1rem}
 .members div{min-width:0}
+.scholar{display:inline-block;position:relative;margin-left:.3rem;vertical-align:-.15em;color:#4285f4}
+.scholar::after{content:"";position:absolute;inset:-.5rem}
+.scholar svg{display:block;width:1.15rem;height:1.15rem;fill:currentColor}
+.scholar:hover{color:var(--title)}
 .interns{max-width:48rem}
 .interns div+div{margin-top:1rem}
 .filter{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:end;padding-bottom:1.5rem}
