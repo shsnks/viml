@@ -58,6 +58,7 @@ nav a{padding-block:.4rem}
 .areas a:hover{color:var(--link);text-decoration:underline}
 .news li{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:1rem;padding-block:.6rem;max-width:48rem}
 .when,.authors,.venue,.rows span:not(.draft),.members div>span:not(.draft),.interns dd,.related{color:var(--soft)}
+.news li>:not(.when){color:var(--red)}
 .more{margin-top:1.25rem;font-weight:600}
 .pub{max-width:48rem}
 .pub+.pub{margin-top:1.5rem}
