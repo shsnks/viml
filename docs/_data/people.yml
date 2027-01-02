@@ -8,7 +8,7 @@ lead:
     - {role: Assistant Professor, place: School of Computing and Electrical Engineering (SCEE), url: "https://scee.iitmandi.ac.in/"}
     - {role: Affiliate faculty, place: Centre for Human Computer Interaction (CHCI), url: "https://chci.iitmandi.ac.in/"}
   # write a link in the bio as [words](address)
-  bio: "Dinesh Singh was a postdoctoral researcher at [RIKEN AIP](https://aip.riken.jp/), Japan, from 2019 to 2022. Earlier degrees: PhD, IIT Hyderabad; M.Tech, NIT Surat."
+  bio: "Dinesh Singh was a postdoctoral researcher at [RIKEN AIP](https://www.riken.jp/en/research/labs/aip/), Japan, from 2019 to 2022. Earlier degrees: PhD, IIT Hyderabad; M.Tech, NIT Surat."
   links:
     - {label: Faculty page, url: "https://faculty.iitmandi.ac.in/~dineshsingh/"}
     - {label: Google Scholar, url: "https://scholar.google.com/citations?user=TsHUNA0AAAAJ"}
