@@ -27,7 +27,7 @@
   venue: "Journal of Visual Communication and Image Representation (Elsevier)"
   year: 2026
   kind: published
-  areas: [human]
+  areas: [human, multimodal]
   links:
     paper: "https://arxiv.org/abs/2507.08329"
     data: "https://github.com/singh-ml/IIT_Mandi_S2F"
@@ -37,7 +37,7 @@
   venue: "International Conference on Pattern Recognition (ICPR)"
   year: 2026
   kind: published
-  areas: [human]
+  areas: [human, multimodal]
   links:
     paper: "https://arxiv.org/abs/2601.09229"
 
@@ -53,7 +53,7 @@
   venue: "International Joint Conference on Neural Networks (IJCNN)"
   year: 2026
   kind: published
-  areas: [human, graph]
+  areas: [human, graph, multimodal]
   links:
     paper: "https://arxiv.org/abs/2511.14411"
 
@@ -239,7 +239,7 @@
   venue: "arXiv:2609.26512"
   year: 2026
   kind: preprint
-  areas: []
+  areas: [multimodal]
   links:
     paper: "https://arxiv.org/abs/2609.26512"
 
@@ -248,7 +248,7 @@
   venue: "arXiv:2606.09699"
   year: 2026
   kind: preprint
-  areas: [human]
+  areas: [human, multimodal]
   links:
     paper: "https://arxiv.org/abs/2606.09699"
 
@@ -257,7 +257,7 @@
   venue: "arXiv:2508.18031"
   year: 2025
   kind: preprint
-  areas: [human]
+  areas: [human, multimodal]
   links:
     paper: "https://arxiv.org/abs/2508.18031"
 

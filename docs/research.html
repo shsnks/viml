@@ -5,7 +5,7 @@ description: Research areas, funded projects and datasets of the VIML lab.
 ---
 {% for a in site.data.research %}<section class="wrap split" id="{{ a.id }}"><h2>{{ a.name }}</h2>
   <div><p class="body">{{ a.text | escape }}{% include draft.html on=a.draft %}</p>
-  {% assign c = 0 %}{% capture list %}{% for p in site.data.publications %}{% if p.areas contains a.id and c < 3 %}{% assign c = c | plus: 1 %}<li>{{ p.title | escape }} <span>{{ p.year }}</span></li>{% endif %}{% endfor %}{% endcapture %}{% if c > 0 %}<ul class="related">{{ list }}</ul>
+  {% assign c = 0 %}{% capture list %}{% for p in site.data.publications %}{% if p.areas contains a.id and c < 8 %}{% assign c = c | plus: 1 %}<li>{{ p.title | escape }} <span>{{ p.year }}</span></li>{% endif %}{% endfor %}{% endcapture %}{% if c > 0 %}<ul class="related">{{ list }}</ul>
   <p class="more"><a href="publications.html?area={{ a.id }}">Papers in this area</a></p>{% endif %}</div>
 </section>{% endfor %}
 <section class="wrap split"><h2>Funded projects</h2>
