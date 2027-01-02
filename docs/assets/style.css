@@ -117,9 +117,11 @@ footer a{color:#fff;margin-right:1.25rem}
   .lead .face{max-width:9rem}
 }
 .news li:first-child{padding-top:0}
-@media(max-width:54rem){.top nav{order:1;flex-basis:100%}}
+@media(max-width:33rem){.top nav{gap:0 .4rem;justify-content:space-between;font-size:clamp(.78rem,3.5vw,.95rem)}}
+@media(max-width:22rem){.top nav{gap:0 1rem;justify-content:flex-start;font-size:.9rem}}
+@media(max-width:60rem){.top nav{order:1;flex-basis:100%}}
 @media(max-width:40rem){.members{gap:1.75rem 1.25rem}.members li{flex-direction:column;gap:.6rem}}
-@media(max-width:30rem){nav{gap:0 .8rem;font-size:.9rem}.news li{grid-template-columns:1fr;gap:0}}
+@media(max-width:30rem){.news li{grid-template-columns:1fr;gap:0}}
 @media print{.runaway,.theme,.brand .night,.net,.statement::after,footer::before{display:none}.top nav,.filter,.draft,footer{display:none}}
 
 /* Dark mode: theme.js sets data-theme from the switch or the visitor's device. The navy areas stay; the page around them turns to night blue */
@@ -166,7 +168,7 @@ nav a[aria-current]{background-image:linear-gradient(var(--red),var(--red));back
   .chars path{animation:fade .45s calc(.6s + var(--i)*26ms) ease-out both}
 }
 /* Scroll-linked motion. motion.js sets --p (0 to 1) and only pins a section when it fits the screen */
-@media(min-width:54.01rem){
+@media(min-width:60.01rem){
   .top{position:sticky;top:0;z-index:1;background:var(--bar);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6)}
   .split>h2{align-self:start;position:sticky;top:6rem}
 }
