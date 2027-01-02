@@ -14,8 +14,8 @@ description: The Visual Intelligence and Machine Learning Group at IIT Mandi.
 <section class="statement" data-scrub="read"><div class="wrap">
   <p><span class="words">{{ site.data.lab.intro | escape }}</span>{% include draft.html on=site.data.lab.intro_draft %}</p>
 </div></section>
-<section class="stage" data-scrub="pin"><div class="wrap"><h2>Research</h2>
-  <ul class="areas">{% for a in site.data.research %}<li><a href="research.html#{{ a.id }}">{{ a.name }}</a><p>{{ a.text | escape }}{% include draft.html on=a.draft %}</p></li>{% endfor %}</ul>
+<section class="stage"><div class="wrap"><h2>Research</h2>
+  <ul class="areas" style="--rows:{{ site.data.research.size | plus: 1 | divided_by: 2 }}">{% for a in site.data.research %}<li><a href="research.html#{{ a.id }}">{{ a.name }}</a></li>{% endfor %}</ul>
 </div></section>
 <section class="wrap split"><h2>News</h2>
   <div><ul class="news">{% for n in site.data.news limit:4 %}{% include news.html n=n %}{% endfor %}</ul>

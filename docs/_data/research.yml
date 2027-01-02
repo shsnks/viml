@@ -19,3 +19,19 @@
   name: Graph and explainable AI
   text: Representing faces, scenes and videos as graphs, and explaining what graph neural networks base their decisions on.
   draft: true
+- id: hallucination
+  name: Hallucination
+  text: Finding and reducing cases where AI models describe things that are not there.
+  draft: true
+- id: world-models
+  name: World models
+  text: Learning how a scene changes over time, so that a system can predict what happens next.
+  draft: true
+- id: multimodal
+  name: Multimodal representation learning
+  text: Learning shared representations of images, text and other signals.
+  draft: true
+- id: medical
+  name: Medical imaging
+  text: Detecting disease from medical images. Work so far covers eye lesions in slit lamp images and facial paralysis.
+  draft: true

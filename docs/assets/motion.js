@@ -30,40 +30,19 @@
     root.style.setProperty('--head', head + 'px');
     scenes.forEach(function (el) {
       if (!el.offsetParent) return; // on a hidden page
-      if (el.dataset.scrub !== 'pin') { el.classList.add('live'); return; }
-      var stage = el.firstElementChild, room = innerHeight - head;
-      el.classList.add('pinned');
-      if (stage.scrollHeight > room + 1) el.classList.remove('pinned');
+      el.classList.add('live');
     });
     update();
   }
-
-  function light(items, n) {
-    items.forEach(function (li, i) { li.classList.toggle('on', i === n); });
-  }
-  // Pointing at an area, or reaching it with the Tab key, shows its description.
-  document.querySelectorAll('.stage .areas').forEach(function (list) {
-    var items = Array.from(list.children);
-    ['pointermove', 'focusin'].forEach(function (n) {
-      list.addEventListener(n, function (e) {
-        var a = e.target.closest('a');
-        if (a && a.parentNode.parentNode === list && !a.parentNode.classList.contains('on')) light(items, items.indexOf(a.parentNode));
-      });
-    });
-  });
 
   function update() {
     scenes.forEach(function (el) {
       if (!el.offsetParent) return;
       var r = el.getBoundingClientRect(), kind = el.dataset.scrub, p;
-      if (kind === 'pin') p = (head - r.top) / (r.height - innerHeight + head);
-      else if (kind === 'read') p = (innerHeight * 0.65 - r.top) / (r.height * 0.75);
+      if (kind === 'read') p = (innerHeight * 0.65 - r.top) / (r.height * 0.75);
       else p = (head - r.top) / r.height;
       p = clamp(p);
       el.style.setProperty('--p', p.toFixed(4));
-      if (kind !== 'pin') return;
-      var items = el.querySelectorAll('.areas li'), step = Math.min(items.length - 1, Math.floor(p * items.length));
-      if (step !== el.step) { el.step = step; light(items, step); } // otherwise keep the one being pointed at
     });
   }
 
@@ -94,7 +73,7 @@
     });
   }, { rootMargin: '0px 0px -6% 0px' });
   document.querySelectorAll(
-    '.pagehead h1, .lead > *, .split > h2, .body, .more, .filter, .news li, .pub, .rows li, .related li, .members li, .interns div'
+    '.pagehead h1, .lead > *, .split > h2, .body, .more, .filter, .news li, .pub, .rows li, .related li, .areas li, .members li, .interns div'
   ).forEach(function (el) { el.classList.add('reveal'); seen.observe(el); });
 
   // 4. Circle the pointer around the logo and its sun spins the same way, at the same speed or faster.

@@ -5,7 +5,7 @@ description: Papers, preprints and patents from the VIML lab.
 ---
 <div class="wrap filter" id="filter" hidden>
   <label>Search<input id="q" type="search" placeholder="Title, author or venue"></label>
-  <label>Area<select id="area"><option value="">All areas</option>{% for a in site.data.research %}<option value="{{ a.id }}">{{ a.name }}</option>{% endfor %}</select></label>
+  <label>Area<select id="area"><option value="">All areas</option>{% for a in site.data.research %}{% assign n = 0 %}{% for p in site.data.publications %}{% if p.areas contains a.id %}{% assign n = 1 %}{% endif %}{% endfor %}{% if n > 0 %}<option value="{{ a.id }}">{{ a.name }}</option>{% endif %}{% endfor %}</select></label>
   <p id="count" role="status"></p>
 </div>
 <section class="wrap split pubgroup"><h2>Preprints</h2><ol class="pubs">{% for p in site.data.publications %}{% if p.kind == "preprint" %}{% include pub.html p=p %}{% endif %}{% endfor %}</ol></section>

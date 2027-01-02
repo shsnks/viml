@@ -6,7 +6,7 @@
   venue: "Winter Conference on Applications of Computer Vision (WACV)"
   year: 2027
   kind: published
-  areas: [human]
+  areas: [human, multimodal]
 
 - title: "MARC-Net: Masked Anticipatory Reconstruction with Contrastive Learning for Accident Anticipation"
   authors: "Vandita Dutt, Sachin Kumar Bairwa, Dinesh Singh"
@@ -69,7 +69,7 @@
   venue: "International Joint Conference on Neural Networks (IJCNN)"
   year: 2026
   kind: published
-  areas: [human, federated]
+  areas: [human, federated, medical]
 
 - title: "Nys-Fed: Communication and Memory Efficient Nyström Approximated Curvature for Federated Learning"
   authors: "Sagnik Ghosh, Hardik Tankaria, Arnav Bhavsar, Varun Dutt, Dinesh Singh"
@@ -94,7 +94,7 @@
   venue: "British Machine Vision Conference (BMVC)"
   year: 2025
   kind: published
-  areas: [human]
+  areas: [human, medical]
 
 - title: "Towards Scene Text Recognition in Rainy Weather Conditions"
   authors: "Anandita Jamwal, Lalithya Koneti, Manikandan Ravikiran, Dinesh Singh, Rohit Saluja"
@@ -117,7 +117,7 @@
   venue: "International Joint Conference on Neural Networks (IJCNN)"
   year: 2025
   kind: published
-  areas: [human, graph]
+  areas: [human, graph, medical]
 
 - title: "Tackling Data Heterogeneity in Federated Learning through Global Density Estimation"
   authors: "Sagnik Ghosh, Avinash Kushwaha, Dinesh Singh"
